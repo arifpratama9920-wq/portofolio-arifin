@@ -605,6 +605,33 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Media attached to custom menu items */
+    .item-media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .item-media-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-strong);
+    }
+    .item-media-card img,
+    .item-media-card video {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: #020617;
+    }
+    .editor-media-grid { margin: 10px 0 12px; }
+    .editor-media-grid .item-media-card img,
+    .editor-media-grid .item-media-card video { max-height: 140px; }
+    .media-empty-note { color: var(--muted); font-size: 0.78rem; margin: 8px 0; }
+
     /* Skills */
     .skills-grid {
       display: grid;
@@ -837,6 +864,7 @@
     .field input[type="email"],
     .field input[type="url"],
     .field input[type="number"],
+    .field input[type="file"],
     .field select,
     .field textarea {
       width: 100%;
@@ -1199,6 +1227,84 @@
         if (/^(https?:\/\/|mailto:|#)/i.test(val)) return val;
         if (/^(github\.com|linkedin\.com|www\.)/i.test(val)) return 'https://' + val;
         return '';
+      }
+
+      function renderItemMedia(media, editorPreview) {
+        const allowed = /^(image\/(jpeg|png|webp)|video\/(mp4|webm))$/i;
+        const items = (Array.isArray(media) ? media : []).filter((m) =>
+          m && allowed.test(String(m.type || '')) &&
+          /^data:(image\/(jpeg|png|webp)|video\/(mp4|webm));base64,/i.test(String(m.dataUrl || ''))
+        );
+        if (!items.length) return '';
+        return `<div class="item-media-grid${editorPreview ? ' editor-media-grid' : ''}">${items.map((m) => {
+          const label = esc(m.name || (String(m.type).startsWith('video/') ? 'Video' : 'Foto'));
+          const mediaTag = String(m.type).startsWith('video/')
+            ? `<video controls playsinline preload="metadata" aria-label="${label}"><source src="${esc(m.dataUrl)}" type="${esc(m.type)}"></video>`
+            : `<img src="${esc(m.dataUrl)}" alt="${label}" loading="lazy">`;
+          return `<div class="item-media-card">${mediaTag}</div>`;
+        }).join('')}</div>`;
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('File tidak dapat dibaca.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function prepareCustomMedia(files, oldMedia, clearOld) {
+        const existing = clearOld ? [] : (Array.isArray(oldMedia) ? oldMedia.slice() : []);
+        const selected = Array.from(files || []);
+        if (existing.length + selected.length > 5) {
+          throw new Error('Maksimal 5 foto/video untuk setiap item. Hapus media lama atau pilih file lebih sedikit.');
+        }
+
+        const added = [];
+        for (const file of selected) {
+          if (file.type.startsWith('image/')) {
+            if (!/^image\/(jpeg|png|webp)$/i.test(file.type)) {
+              throw new Error('Format foto yang didukung: JPG, PNG, atau WEBP.');
+            }
+            if (file.size > 15 * 1024 * 1024) {
+              throw new Error('Ukuran foto mentah maksimal 15 MB.');
+            }
+            const source = await readFileAsDataUrl(file);
+            const image = await new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => resolve(img);
+              img.onerror = () => reject(new Error('Foto tidak dapat dibuka.'));
+              img.src = source;
+            });
+            const maxSide = 1400;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL('image/webp', 0.78);
+            if (!dataUrl.startsWith('data:image/webp;')) dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            added.push({ id: uid('media'), type: dataUrl.slice(5, dataUrl.indexOf(';')), name: file.name, dataUrl });
+          } else if (/^video\/(mp4|webm)$/i.test(file.type)) {
+            if (file.size > 2 * 1024 * 1024) {
+              throw new Error('Video maksimal 2 MB per file agar HTML tetap ringan. Untuk video lebih besar, gunakan tautan video pada kolom Tautan.');
+            }
+            const dataUrl = await readFileAsDataUrl(file);
+            added.push({ id: uid('media'), type: file.type, name: file.name, dataUrl });
+          } else {
+            throw new Error('Format media tidak didukung. Gunakan JPG, PNG, WEBP, MP4, atau WEBM.');
+          }
+        }
+
+        const combined = existing.concat(added);
+        const previousLength = JSON.stringify(Array.isArray(oldMedia) ? oldMedia : []).length;
+        const nextLength = JSON.stringify(combined).length;
+        const projectedSize = JSON.stringify(state).length - previousLength + nextLength;
+        if (projectedSize > 3900000) {
+          throw new Error('Penyimpanan media terlalu besar. Kurangi jumlah/ukuran video atau gunakan tautan video.');
+        }
+        return combined;
       }
 
       function safeJsonStringify(obj) {
@@ -1607,6 +1713,7 @@
                     <button class="mini-btn danger" data-action="delete-custom-item" data-sid="${esc(sec.id)}" data-id="${esc(it.id)}">${ICONS.trash}</button>
                   </div>
                 </div>
+                ${renderItemMedia(it.media)}
                 <p class="tl-desc">${esc(it.description)}</p>
                 ${safeUrl(it.url) ? `<a class="btn btn-sm" style="margin-top:12px;" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Lihat Tautan ${ICONS.ext}</a>` : ''}
               </div>
@@ -1617,6 +1724,7 @@
             <article class="card project-card reveal">
               ${it.meta ? `<div style="margin-bottom:10px;"><span class="chip">${esc(it.meta)}</span></div>` : ''}
               <h3 class="project-title">${esc(it.title)}</h3>
+              ${renderItemMedia(it.media)}
               <p class="project-summary">${esc(it.description)}</p>
               <div class="card-actions">
                 ${safeUrl(it.url) ? `<a class="btn btn-sm" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Buka ${ICONS.ext}</a>` : '<span style="font-size:0.78rem;color:var(--muted);">Item kustom</span>'}
@@ -1714,7 +1822,7 @@
 
         if (activeDrawerTab === 'menu') {
           body.innerHTML = `
-            <p class="helper-text" style="margin-bottom:14px;">Tambahkan menu baru (misal: Sertifikasi, Prestasi, Blog), ubah label, atur urutan, atau sembunyikan menu yang belum dibutuhkan.</p>
+            <p class="helper-text" style="margin-bottom:14px;">Tambahkan menu baru (misal: Sertifikasi, Prestasi, Blog), ubah label, atur urutan, atau sembunyikan menu yang belum dibutuhkan. Setelah menu dibuat dengan tampilan Kartu Grid atau Timeline, tambahkan item lalu unggah foto/video di dalamnya.</p>
             <button class="btn btn-primary" style="width:100%;margin-bottom:16px;" data-action="add-nav-prompt">${ICONS.plus} Tambah Menu &amp; Bagian Baru</button>
             ${state.navItems.map((n, idx) => `
               <div class="panel-item">
@@ -1833,6 +1941,10 @@
           if (f.type === 'checkbox') {
             return `<div class="field"><label class="field-check"><input type="checkbox" name="${esc(f.name)}" ${f.value ? 'checked' : ''} /><span>${esc(f.label)}</span></label></div>`;
           }
+          if (f.type === 'media') {
+            const preview = renderItemMedia(f.value || [], true);
+            return `<div class="field"><label>${esc(f.label)}</label>${preview || '<p class="media-empty-note">Belum ada foto atau video yang ditambahkan.</p>'}<input type="file" name="${esc(f.name)}" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple />${f.help ? `<p class="helper-text">${esc(f.help)}</p>` : ''}</div>`;
+          }
           if (f.type === 'textarea') {
             return `<div class="field"><label>${esc(f.label)}</label><textarea name="${esc(f.name)}" placeholder="${esc(f.placeholder || '')}">${esc(f.value || '')}</textarea>${f.help ? `<p class="helper-text">${esc(f.help)}</p>` : ''}</div>`;
           }
@@ -1882,17 +1994,23 @@
       }
 
       /* Form Submit Handler */
-      document.getElementById('editorForm').addEventListener('submit', function (e) {
+      document.getElementById('editorForm').addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!currentFormSubmit) return;
         const data = {};
         Array.from(this.elements).forEach((el) => {
           if (!el.name) return;
-          data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+          if (el.type === 'checkbox') data[el.name] = el.checked;
+          else if (el.type === 'file') data[el.name] = Array.from(el.files || []);
+          else data[el.name] = el.value.trim();
         });
         const fn = currentFormSubmit;
-        closeModals();
-        fn(data);
+        try {
+          await fn(data);
+          closeModals();
+        } catch (err) {
+          showToast(err && err.message ? err.message : 'Media gagal diproses. Periksa ukuran dan format file.');
+        }
       });
 
       /* JSON Import Handler */
@@ -2132,14 +2250,22 @@
           if (!sec) return;
           sec.items = sec.items || [];
           const it = act === 'edit-custom-item' ? sec.items.find((x) => x.id === trigger.dataset.id) : null;
-          openFormModal(it ? 'Edit Item' : 'Tambah Item', [
+          const fields = [
             { name: 'title', label: 'Judul Item', value: it ? it.title : '', required: true },
             { name: 'meta', label: 'Label / Tahun (opsional)', value: it ? it.meta : '' },
             { name: 'description', label: 'Deskripsi', type: 'textarea', value: it ? it.description : '', required: true },
-            { name: 'url', label: 'Tautan (opsional)', type: 'url', value: it ? it.url : '' }
-          ], (v) => {
-            if (it) Object.assign(it, v);
-            else sec.items.push(Object.assign({ id: uid('ci') }, v));
+            { name: 'url', label: 'Tautan (opsional)', type: 'url', value: it ? it.url : '' },
+            { name: 'mediaFiles', label: 'Tambah Foto atau Video', type: 'media', value: it ? it.media : [], help: 'Bisa pilih beberapa file. Foto otomatis diperkecil. Video MP4/WEBM maksimal 2 MB per file; maksimal 5 media per item.' }
+          ];
+          if (it && Array.isArray(it.media) && it.media.length) {
+            fields.push({ name: 'clearMedia', label: 'Hapus semua foto/video yang sudah ada', type: 'checkbox', value: false });
+          }
+          openFormModal(it ? 'Edit Item' : 'Tambah Item', fields, async (v) => {
+            const oldMedia = it ? (it.media || []) : [];
+            const media = await prepareCustomMedia(v.mediaFiles, oldMedia, !!v.clearMedia);
+            const payload = { title: v.title, meta: v.meta, description: v.description, url: v.url, media };
+            if (it) Object.assign(it, payload);
+            else sec.items.push(Object.assign({ id: uid('ci') }, payload));
             commitState(it ? 'Item diperbarui.' : 'Item ditambahkan.');
           });
         } else if (act === 'delete-custom-item') {
