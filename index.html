@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Arifin — Portofolio Ilmu Komputer</title>
+  <meta name="description" content="Portofolio Ilmu Komputer Muhammad Arifin: Pengembangan Web, Jaringan MikroTik, dan Automasi AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: rgba(15, 23, 42, 0.72);
+      --card: rgba(17, 25, 43, 0.78);
+      --card-solid: #11192b;
+      --surface-strong: #0d1424;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(34, 211, 238, 0.42);
+      --accent: #22d3ee;
+      --accent-2: #818cf8;
+      --accent-3: #34d399;
+      --accent-rgb: 34, 211, 238;
+      --danger: #f43f5e;
+      --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.65);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --nav-h: 72px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: rgba(255, 255, 255, 0.86);
+      --card: rgba(255, 255, 255, 0.92);
+      --card-solid: #ffffff;
+      --surface-strong: #eef2f8;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-3: #059669;
+      --accent-rgb: 2, 132, 199;
+      --danger: #e11d48;
+      --shadow: 0 16px 40px -20px rgba(15, 23, 42, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* Ambient Background */
+    .bg-effects {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 40%, transparent 100%);
+      opacity: 0.45;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(95px);
+      opacity: 0.28;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    html[data-theme="light"] .orb { opacity: 0.16; }
+    .orb-1 { width: 420px; height: 420px; top: -110px; left: -90px; background: var(--accent); }
+    .orb-2 { width: 380px; height: 380px; top: 18%; right: -120px; background: var(--accent-2); animation-delay: -6s; }
+    .orb-3 { width: 320px; height: 320px; bottom: -80px; left: 32%; background: var(--accent-3); animation-delay: -11s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(36px, 28px) scale(1.08); }
+    }
+
+    /* Scroll Progress */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 220;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transition: width 0.08s linear;
+    }
+
+    /* Header & Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      height: var(--nav-h);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #070b14;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      padding: 8px 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: rgba(var(--accent-rgb), 0.12);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+    .btn-primary {
+      border-color: transparent;
+      color: #070b14;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 26px -10px rgba(var(--accent-rgb), 0.55);
+    }
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-edit-active {
+      border-color: var(--accent-3);
+      color: var(--accent-3);
+      background: rgba(52, 211, 153, 0.12);
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; gap: 6px; }
+    .btn-danger { color: var(--danger); border-color: rgba(244, 63, 94, 0.35); }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.12); border-color: var(--danger); }
+    .hamburger { display: none; }
+
+    /* Edit Banner */
+    .edit-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.15), rgba(var(--accent-rgb), 0.14));
+      border-bottom: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 0.86rem;
+    }
+    body.edit-mode .edit-banner { display: block; }
+    .edit-banner-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .edit-only { display: none !important; }
+    body.edit-mode .edit-only { display: inline-flex !important; }
+    body.edit-mode .edit-only-block { display: block !important; }
+    .edit-only-block { display: none !important; }
+
+    /* Mobile Nav */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 145;
+      background: var(--card-solid);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px 20px;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* Layout & Typography */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    section { padding: 78px 0; scroll-margin-top: calc(var(--nav-h) + 22px); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    h2 { font-size: clamp(1.75rem, 3.2vw, 2.45rem); }
+    .section-sub { color: var(--muted); max-width: 620px; margin: 10px 0 0; font-size: 0.98rem; }
+
+    /* Bento Card with Spotlight Hover */
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; z-index: 1; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Hero */
+    .hero { padding: 62px 0 68px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px;
+    }
+    .status-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-3);
+      background: rgba(52, 211, 153, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-3);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(2.35rem, 5vw, 3.8rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .gradient-text {
+      background: linear-gradient(125deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: 0.96rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero-tagline {
+      color: var(--text-soft);
+      font-size: 1.04rem;
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Hero Side Card (Profile Visual) */
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 34px 28px;
+      gap: 20px;
+    }
+    .avatar-ring {
+      width: 172px;
+      height: 172px;
+      border-radius: 32px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      box-shadow: 0 18px 46px -14px rgba(var(--accent-rgb), 0.45);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+    .avatar-ring:hover { transform: rotate(0deg) scale(1.03); }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      background: var(--surface-strong);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .stats-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: auto;
+    }
+    .stat-tile {
+      position: relative;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 8px;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); line-height: 1.3; margin-top: 3px; }
+    .stat-edit-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+
+    /* About Bento */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+    }
+    .about-text { color: var(--text-soft); font-size: 1.02rem; margin: 0; white-space: pre-line; }
+    .highlight-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .highlight-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+    .highlight-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-top: 7px;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+
+    /* Filters & Projects */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--border-hover); }
+    .filter-pill.active {
+      color: #070b14;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    html[data-theme="light"] .filter-pill.active { color: #ffffff; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .project-card.featured {
+      border-color: rgba(var(--accent-rgb), 0.32);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.11);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
+    }
+    .chip-featured {
+      color: var(--accent-3);
+      background: rgba(52, 211, 153, 0.11);
+      border-color: rgba(52, 211, 153, 0.3);
+    }
+    .project-year { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+    .project-title { font-size: 1.24rem; margin-bottom: 10px; }
+    .project-summary { color: var(--text-soft); font-size: 0.93rem; margin: 0 0 14px; flex: 1; }
+    .project-impact {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--accent-3);
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      margin-bottom: 16px;
+    }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      color: var(--text-soft);
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+    .skill-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .skill-item { margin-bottom: 15px; }
+    .skill-item:last-child { margin-bottom: 0; }
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .skill-pct { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+    .skill-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+    }
+    .timeline-item { position: relative; }
+    .timeline-dot {
+      position: absolute;
+      left: -28px;
+      top: 26px;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.14);
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tl-period { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+    .tl-org { font-size: 0.92rem; color: var(--muted); margin: 4px 0 10px; }
+    .tl-desc { margin: 0; color: var(--text-soft); font-size: 0.94rem; }
+
+    /* Contact */
+    .contact-card {
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Drawer (Studio Editor) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .backdrop.open { display: flex; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(2, 6, 23, 0.48);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(100vw, 450px);
+      z-index: 195;
+      background: var(--card-solid);
+      border-left: 1px solid var(--border);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+    }
+    .drawer-body { padding: 18px 20px 28px; overflow-y: auto; flex: 1; }
+    .panel-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-item-info { min-width: 0; }
+    .panel-item-title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .panel-item-meta { font-size: 0.74rem; color: var(--muted); font-family: var(--font-mono); }
+    .panel-item-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-solid);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--border-hover); }
+    .mini-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* Modal */
+    .modal {
+      width: min(100%, 620px);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field-check { display: flex; align-items: center; gap: 9px; font-size: 0.88rem; cursor: pointer; }
+    .helper-text { font-size: 0.78rem; color: var(--muted); margin: 4px 0 0; }
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 300;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--card-solid);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: all 0.28s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Empty State */
+    .empty-box {
+      padding: 28px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid, .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero-main { padding: 28px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: grid; }
+      section { padding: 60px 0; }
+    }
+    @media (max-width: 520px) {
+      .nav-inner { padding: 0 14px; }
+      .container { padding: 0 16px; }
+      .brand-name { display: none; }
+      .stats-row { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+      .stat-val { font-size: 1.12rem; }
+      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      .navbar, .edit-banner, .drawer, .drawer-backdrop, .backdrop, .toast, .bg-effects, #scrollProgress, .filter-bar, .edit-only, .edit-only-block { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; break-inside: avoid; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      section { padding: 22px 0 !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div id="scrollProgress"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand" id="brandLink">
+        <span class="brand-mark" id="brandMark">MA</span>
+        <span class="brand-name" id="brandName">Muhammad Arifin</span>
+      </a>
+      <nav class="nav-links" id="desktopNav" aria-label="Navigasi utama"></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" data-action="toggle-theme" id="themeBtn" aria-label="Ganti tema"></button>
+        <button class="btn btn-sm" data-action="toggle-edit" id="editToggleBtn">Mode Edit</button>
+        <button class="icon-btn hamburger" data-action="toggle-mobile-nav" id="hamburgerBtn" aria-label="Buka menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="edit-banner" id="editBanner">
+    <div class="edit-banner-inner">
+      <span><strong>Mode Edit Aktif</strong> — Perubahan otomatis tersimpan di browser ini. Tambahkan menu atau edit konten sesukamu.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" data-action="open-drawer" data-tab="menu">Kelola Menu</button>
+        <button class="btn btn-sm" data-action="open-drawer" data-tab="profile">Profil</button>
+        <button class="btn btn-sm btn-primary" data-action="open-drawer" data-tab="export">Salin / Unduh HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileNav" aria-label="Navigasi mobile"></nav>
+
+  <main id="appRoot"></main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span id="footerCopy">© 2026 Muhammad Arifin · Ilmu Komputer</span>
+      <span style="font-family:var(--font-mono);font-size:0.78rem;">Dibangun untuk mudah diedit &amp; dikembangkan</span>
+    </div>
+  </footer>
+
+  <!-- Studio Editor Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
+  <aside class="drawer" id="editorDrawer" aria-label="Panel Editor Portofolio">
+    <div class="drawer-head">
+      <div>
+        <h3 style="font-size:1.1rem;">Studio Editor</h3>
+        <div style="font-size:0.76rem;color:var(--muted);">Edit menu, profil, konten, &amp; ekspor HTML</div>
+      </div>
+      <button class="icon-btn" data-action="close-drawer" id="closeDrawerBtn" aria-label="Tutup panel"></button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="tab-btn active" data-action="switch-tab" data-tab="menu">Menu</button>
+      <button class="tab-btn" data-action="switch-tab" data-tab="profile">Profil</button>
+      <button class="tab-btn" data-action="switch-tab" data-tab="content">Konten</button>
+      <button class="tab-btn" data-action="switch-tab" data-tab="export">Ekspor</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Generic Form Modal -->
+  <div class="backdrop" id="formBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="formModal">
+      <div class="modal-head">
+        <h3 id="formModalTitle">Edit Item</h3>
+        <button class="icon-btn" data-action="close-modal" id="closeFormBtn" aria-label="Tutup"></button>
+      </div>
+      <form id="editorForm"></form>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div class="backdrop" id="projectBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="projectModal"></div>
+  </div>
+
+  <input type="file" id="jsonImportInput" accept="application/json,.json" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data Awal Portofolio (Otomatis diperbarui saat Ekspor/Salin HTML) -->
+  <script type="application/json" id="portfolio-seed">
+{
+  "updatedAt": 1767151080000,
+  "theme": "dark",
+  "profile": {
+    "name": "Muhammad Arifin",
+    "initials": "MA",
+    "role": "Ilmu Komputer · Web Developer & Network Enthusiast",
+    "badge": "Terbuka untuk Peluang Kerja & Kolaborasi",
+    "tagline": "Membangun aplikasi web fungsional, sistem jaringan teroptimasi, serta alur kerja automasi berbasis AI yang rapi dan berdampak nyata.",
+    "bio": "Saya Muhammad Arifin, berlatar belakang jurusan Ilmu Komputer dengan ketertarikan kuat pada pengembangan aplikasi web (Node.js, Express, dan antarmuka web modern), pengelolaan serta optimasi jaringan komputer (MikroTik Captive Portal & User Manager), dan pemanfaatan kecerdasan buatan untuk meningkatkan efisiensi kerja.\n\nSaya terbiasa mengerjakan proyek yang terukur—mulai dari perancangan aplikasi pemantau data, implementasi langsung di lingkungan jaringan lokal, hingga penulisan dokumentasi teknis dan naskah ilmiah.",
+    "location": "Lampung, Indonesia",
+    "email": "",
+    "github": "",
+    "linkedin": "",
+    "avatarDataUrl": ""
+  },
+  "highlights": [
+    {
+      "id": "hl1",
+      "title": "Pengembangan Web",
+      "desc": "Merancang backend Node.js/Express dengan caching dan frontend responsif yang cepat diakses."
+    },
+    {
+      "id": "hl2",
+      "title": "Jaringan & Keamanan",
+      "desc": "Implementasi Captive Portal, User Manager MikroTik, serta alokasi bandwidth terukur."
+    },
+    {
+      "id": "hl3",
+      "title": "Riset & Automasi AI",
+      "desc": "Dokumentasi ilmiah terstruktur dan pemanfaatan perangkat AI modern untuk produktivitas."
+    }
+  ],
+  "stats": [
+    { "id": "st1", "value": "3+", "label": "Proyek & Fokus" },
+    { "id": "st2", "value": "2025", "label": "Naskah Jurnal" },
+    { "id": "st3", "value": "2026", "label": "Proyek Web Aktif" }
+  ],
+  "navItems": [
+    { "id": "home", "label": "Beranda", "type": "builtin-hero", "visible": true },
+    { "id": "about", "label": "Tentang", "type": "builtin-about", "visible": true },
+    { "id": "projects", "label": "Proyek", "type": "builtin-projects", "visible": true },
+    { "id": "skills", "label": "Keahlian", "type": "builtin-skills", "visible": true },
+    { "id": "experience", "label": "Perjalanan", "type": "builtin-experience", "visible": true },
+    { "id": "contact", "label": "Kontak", "type": "builtin-contact", "visible": true }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "title": "CPNS Monitor 2026 (web-cpns-2026)",
+      "category": "Web Development",
+      "year": "2026",
+      "featured": true,
+      "summary": "Aplikasi web pemantau formasi, jumlah pelamar, kebutuhan, dan estimasi peluang seleksi CPNS berbasis Node.js & Express.",
+      "details": "Dibangun menggunakan Node.js dan Express (server.js) dengan antarmuka web responsif untuk mempermudah analisis formasi dan tingkat persaingan CPNS. Dilengkapi caching 5 menit agar lebih ringan, kalkulasi rasio serta estimasi peluang otomatis, pencarian dan filter interaktif, serta dukungan data cadangan (fallback) ketika akses langsung dibatasi.",
+      "impact": "Caching 5 menit • Hitung rasio & peluang otomatis • Filter cepat",
+      "stack": ["Node.js", "Express", "HTML5", "CSS3", "JavaScript"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "id": "p2",
+      "title": "Captive Portal & Optimalisasi Bandwidth MikroTik",
+      "category": "Jaringan Komputer",
+      "year": "2025",
+      "featured": true,
+      "summary": "Implementasi autentikasi Captive Portal dan User Manager MikroTik pada PKBM Ronaa Kota Metro untuk manajemen bandwidth dan keamanan jaringan.",
+      "details": "Solusi jaringan yang dirancang untuk mengoptimalkan distribusi bandwidth, mengelola hak akses pengguna secara terpusat, dan memperkuat keamanan jaringan lokal. Hasil implementasi didokumentasikan dalam naskah berjudul \"Implementasi Captive Portal untuk Optimalisasi Bandwidth Menggunakan User Manager Mikrotik pada PKBM Ronaa Kota Metro\" dan dikirimkan ke Jurnal Mahasiswa Ilmu Komputer, Universitas Muhammadiyah Metro.",
+      "impact": "Naskah dikirim ke Jurnal Mahasiswa Ilmu Komputer (Agustus 2025)",
+      "stack": ["MikroTik", "User Manager", "Captive Portal", "Bandwidth Optimization", "Network Security"],
+      "repoUrl": "",
+      "demoUrl": ""
+    },
+    {
+      "id": "p3",
+      "title": "Alur Kerja AI Generatif & Produktivitas Digital",
+      "category": "AI & Otomasi",
+      "year": "2026",
+      "featured": false,
+      "summary": "Eksplorasi pemanfaatan AI modern untuk sintesis dokumen, pembelajaran mandiri, dan penyuntingan aset visual/audio kreatif.",
+      "details": "Mengintegrasikan perangkat AI generatif seperti Gemini, Google Flow, dan NotebookLM dalam merangkum literatur teknis, mempercepat riset serta dokumentasi, hingga menghasilkan karya multimedia dan automasi tugas berulang secara efektif.",
+      "impact": "Sintesis dokumen terstruktur • Eksplorasi automasi & multimedia AI",
+      "stack": ["AI Workflow", "NotebookLM", "Google Flow", "Prompt Engineering"],
+      "repoUrl": "",
+      "demoUrl": ""
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "sg1",
+      "category": "Pengembangan Web",
+      "items": [
+        { "id": "sk1", "name": "HTML5 & CSS3", "level": 88 },
+        { "id": "sk2", "name": "JavaScript (ES6+)", "level": 82 },
+        { "id": "sk3", "name": "Node.js & Express", "level": 76 },
+        { "id": "sk4", "name": "Git & GitHub", "level": 80 }
+      ]
+    },
+    {
+      "id": "sg2",
+      "category": "Jaringan & Infrastruktur",
+      "items": [
+        { "id": "sk5", "name": "MikroTik RouterOS", "level": 85 },
+        { "id": "sk6", "name": "Captive Portal & User Manager", "level": 86 },
+        { "id": "sk7", "name": "Optimalisasi Bandwidth", "level": 84 },
+        { "id": "sk8", "name": "Keamanan Jaringan Dasar", "level": 76 }
+      ]
+    },
+    {
+      "id": "sg3",
+      "category": "AI & Perangkat Kerja",
+      "items": [
+        { "id": "sk9", "name": "Visual Studio Code", "level": 90 },
+        { "id": "sk10", "name": "Prompt Engineering & AI Tools", "level": 85 },
+        { "id": "sk11", "name": "Sintesis Dokumen (NotebookLM)", "level": 82 },
+        { "id": "sk12", "name": "Penulisan Karya Ilmiah", "level": 80 }
+      ]
+    }
+  ],
+  "experiences": [
+    {
+      "id": "ex1",
+      "period": "Mulai November 2025",
+      "type": "Magang",
+      "title": "Peserta Program Magang Nasional",
+      "org": "Lembaga Pemasyarakatan Kelas IIA Metro",
+      "description": "Lolos seleksi dan berpartisipasi dalam Program Magang Nasional pemerintah untuk mengasah etos kerja profesional, adaptasi lingkungan instansi, serta kontribusi operasional."
+    },
+    {
+      "id": "ex2",
+      "period": "Agustus – Oktober 2025",
+      "type": "Publikasi",
+      "title": "Pengiriman Naskah Jurnal Ilmiah",
+      "org": "Jurnal Mahasiswa Ilmu Komputer · Universitas Muhammadiyah Metro",
+      "description": "Mengirimkan naskah \"Implementasi Captive Portal untuk Optimalisasi Bandwidth Menggunakan User Manager Mikrotik pada PKBM Ronaa Kota Metro\"."
+    },
+    {
+      "id": "ex3",
+      "period": "Juni 2026",
+      "type": "Webinar",
+      "title": "Future Skills: Mengenal Peran AI dalam Dunia Automation Masa Kini",
+      "org": "Gedung AR Fachrudin · Universitas Muhammadiyah Metro",
+      "description": "Mengikuti webinar hybrid mengenai penerapan kecerdasan buatan (AI) dan automasi di dunia kerja modern."
+    }
+  ],
+  "customSections": []
+}
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'muhammad_arifin_portfolio_v1';
+      let CLEAN_HTML_SNAPSHOT = '';
+      let state = null;
+      let editMode = false;
+      let activeDrawerTab = 'menu';
+      let activeProjectCategory = 'Semua';
+      let currentFormSubmit = null;
+
+      const ICONS = {
+        sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+        moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        menu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
+        close: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+        edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+        up: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>',
+        down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+        eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeOff: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c6.5 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19M1 1l22 22"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+        upload: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+        pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>',
+        mail: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        refresh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (/^(https?:\/\/|mailto:|#)/i.test(val)) return val;
+        if (/^(github\.com|linkedin\.com|www\.)/i.test(val)) return 'https://' + val;
+        return '';
+      }
+
+      function safeJsonStringify(obj) {
+        return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
+      }
+
+      function slugify(str) {
+        return String(str || 'menu')
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || ('menu-' + Date.now().toString(36).slice(-4));
+      }
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function readSeed() {
+        const el = document.getElementById('portfolio-seed');
+        return JSON.parse(el.textContent);
+      }
+
+      function loadState() {
+        const seed = readSeed();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return seed;
+          const saved = JSON.parse(raw);
+          if (saved && saved.profile && Array.isArray(saved.navItems) && (saved.updatedAt || 0) >= (seed.updatedAt || 0)) {
+            return saved;
+          }
+        } catch (err) {
+          console.warn('Gagal membaca localStorage, menggunakan data bawaan:', err);
+        }
+        return seed;
+      }
+
+      function commitState(msg) {
+        state.updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Penyimpanan penuh — coba gunakan gambar profil berukuran lebih kecil.');
+          return;
+        }
+        renderAll();
+        if (document.getElementById('editorDrawer').classList.contains('open')) {
+          renderDrawer();
+        }
+        if (msg) showToast(msg);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+      }
+
+      async function copyText(text, okMsg) {
+        try {
+          if (window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(okMsg || 'Berhasil disalin.');
+            return;
+          }
+        } catch (err) {
+          // lanjut ke fallback textarea
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(okMsg || 'Berhasil disalin.');
+        } catch (err) {
+          showToast('Tidak dapat menyalin otomatis. Gunakan tombol Unduh HTML.');
+        }
+      }
+
+      function buildExportedHtml() {
+        const exportState = deepClone(state);
+        exportState.updatedAt = Date.now();
+        state.updatedAt = exportState.updatedAt;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(CLEAN_HTML_SNAPSHOT, 'text/html');
+        doc.documentElement.setAttribute('data-theme', exportState.theme || 'dark');
+        doc.title = (exportState.profile.name || 'Portofolio') + ' — Portofolio Ilmu Komputer';
+        const seedNode = doc.getElementById('portfolio-seed');
+        if (seedNode) {
+          seedNode.textContent = '\n' + safeJsonStringify(exportState) + '\n  ';
+        }
+        return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+      }
+
+      function applyTheme() {
+        const t = state.theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.getElementById('themeBtn').innerHTML = t === 'light' ? ICONS.moon : ICONS.sun;
+      }
+
+      function renderChrome() {
+        applyTheme();
+        document.body.classList.toggle('edit-mode', editMode);
+        document.getElementById('brandMark').textContent = state.profile.initials || 'MA';
+        document.getElementById('brandName').textContent = state.profile.name || 'Portofolio';
+        document.title = (state.profile.name || 'Portofolio') + ' — Portofolio Ilmu Komputer';
+        document.getElementById('hamburgerBtn').innerHTML = ICONS.menu;
+        document.getElementById('closeDrawerBtn').innerHTML = ICONS.close;
+        document.getElementById('closeFormBtn').innerHTML = ICONS.close;
+
+        const editBtn = document.getElementById('editToggleBtn');
+        editBtn.textContent = editMode ? 'Selesai Edit' : 'Mode Edit';
+        editBtn.classList.toggle('btn-edit-active', editMode);
+
+        const visibleNav = state.navItems.filter((n) => n.visible !== false);
+        const navHtml = visibleNav.map((n) =>
+          `<a class="nav-link" href="#${esc(n.id)}" data-nav-id="${esc(n.id)}">${esc(n.label)}</a>`
+        ).join('') + (editMode ? `<button class="btn btn-sm" data-action="add-nav-prompt" style="margin-left:4px;">${ICONS.plus} Menu</button>` : '');
+        document.getElementById('desktopNav').innerHTML = navHtml;
+
+        document.getElementById('mobileNav').innerHTML = visibleNav.map((n) =>
+          `<a class="nav-link" href="#${esc(n.id)}" data-action="close-mobile-nav">${esc(n.label)}</a>`
+        ).join('') + `<button class="btn btn-sm" data-action="open-drawer" data-tab="menu" style="margin-top:8px;">Kelola Menu &amp; Konten</button>`;
+
+        document.getElementById('footerCopy').textContent =
+          `© ${new Date().getFullYear()} ${state.profile.name} · Ilmu Komputer`;
+      }
+
+      function renderHeroSection(navItem) {
+        const p = state.profile;
+        const avatarContent = p.avatarDataUrl && (p.avatarDataUrl.startsWith('data:image/') || safeUrl(p.avatarDataUrl))
+          ? `<img src="${esc(p.avatarDataUrl)}" alt="Foto ${esc(p.name)}" />`
+          : `<span class="gradient-text">${esc(p.initials || 'MA')}</span>`;
+
+        const statsHtml = (state.stats || []).map((st) => `
+          <div class="stat-tile">
+            <button class="stat-edit-btn edit-only" data-action="edit-stat" data-id="${esc(st.id)}" aria-label="Edit statistik">${ICONS.edit}</button>
+            <div class="stat-val">${esc(st.value)}</div>
+            <div class="stat-lbl">${esc(st.label)}</div>
+          </div>
+        `).join('');
+
+        return `
+          <section class="hero" id="${esc(navItem.id)}">
+            <div class="container hero-grid">
+              <div class="card hero-main reveal">
+                <div class="status-pill"><span class="pulse-dot"></span>${esc(p.badge)}</div>
+                <h1>Halo, saya <span class="gradient-text">${esc(p.name)}</span></h1>
+                <div class="hero-role">${esc(p.role)}</div>
+                <p class="hero-tagline">${esc(p.tagline)}</p>
+                <div class="hero-cta">
+                  <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+                  <a href="#contact" class="btn">Hubungi Saya</a>
+                  <button class="btn edit-only" data-action="open-drawer" data-tab="profile">${ICONS.edit} Edit Profil</button>
+                </div>
+              </div>
+              <div class="card hero-side reveal">
+                <div class="avatar-ring"><div class="avatar-inner">${avatarContent}</div></div>
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:1.15rem;">${esc(p.name)}</div>
+                  <div class="hero-location">${ICONS.pin}<span>${esc(p.location)}</span></div>
+                </div>
+                <div class="stats-row">${statsHtml}</div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderAboutSection(navItem) {
+        const hlHtml = (state.highlights || []).map((h) => `
+          <li class="highlight-item">
+            <span class="highlight-dot"></span>
+            <div>
+              <strong style="font-family:var(--font-display);font-size:0.98rem;">${esc(h.title)}</strong>
+              <div style="color:var(--muted);font-size:0.88rem;margin-top:2px;">${esc(h.desc)}</div>
+            </div>
+          </li>
+        `).join('');
+
+        return `
+          <section id="${esc(navItem.id)}">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>Tentang Saya</h2>
+                </div>
+                <button class="btn btn-sm edit-only" data-action="open-drawer" data-tab="profile">${ICONS.edit} Ubah Bio</button>
+              </div>
+              <div class="about-grid">
+                <div class="card reveal">
+                  <p class="about-text">${esc(state.profile.bio)}</p>
+                </div>
+                <div class="card reveal">
+                  <h3 style="font-size:1.08rem;margin-bottom:16px;">Fokus Utama</h3>
+                  <ul class="highlight-list">${hlHtml}</ul>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderProjectsSection(navItem) {
+        const categories = ['Semua', ...new Set(state.projects.map((p) => p.category).filter(Boolean))];
+        if (!categories.includes(activeProjectCategory)) activeProjectCategory = 'Semua';
+
+        const filtered = activeProjectCategory === 'Semua'
+          ? state.projects
+          : state.projects.filter((p) => p.category === activeProjectCategory);
+
+        const filtersHtml = categories.map((c) => `
+          <button class="filter-pill ${c === activeProjectCategory ? 'active' : ''}" data-action="filter-projects" data-category="${esc(c)}">${esc(c)}</button>
+        `).join('');
+
+        const cardsHtml = filtered.length ? filtered.map((p) => `
+          <article class="card project-card ${p.featured ? 'featured' : ''} reveal">
+            <div class="project-top">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="chip">${esc(p.category)}</span>
+                ${p.featured ? '<span class="chip chip-featured">Unggulan</span>' : ''}
+              </div>
+              <span class="project-year">${esc(p.year)}</span>
+            </div>
+            <h3 class="project-title">${esc(p.title)}</h3>
+            <p class="project-summary">${esc(p.summary)}</p>
+            ${p.impact ? `<div class="project-impact">${esc(p.impact)}</div>` : ''}
+            <div class="stack-row">
+              ${(p.stack || []).map((t) => `<span class="stack-tag">${esc(t)}</span>`).join('')}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm" data-action="open-project-modal" data-id="${esc(p.id)}">Detail Proyek ${ICONS.ext}</button>
+              <div class="edit-only" style="gap:6px;">
+                <button class="mini-btn" data-action="edit-project" data-id="${esc(p.id)}" aria-label="Edit proyek">${ICONS.edit}</button>
+                <button class="mini-btn danger" data-action="delete-project" data-id="${esc(p.id)}" aria-label="Hapus proyek">${ICONS.trash}</button>
+              </div>
+            </div>
+          </article>
+        `).join('') : `<div class="empty-box">Belum ada proyek pada kategori ini.</div>`;
+
+        return `
+          <section id="${esc(navItem.id)}">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>Proyek &amp; Karya Pilihan</h2>
+                  <p class="section-sub">Klik kartu untuk melihat rincian teknis, hasil implementasi, dan tautan pendukung.</p>
+                </div>
+                <button class="btn btn-sm btn-primary edit-only" data-action="add-project">${ICONS.plus} Tambah Proyek</button>
+              </div>
+              <div class="filter-bar reveal">${filtersHtml}</div>
+              <div class="projects-grid">${cardsHtml}</div>
+            </div>
+          </section>`;
+      }
+
+      function renderSkillsSection(navItem) {
+        const groupsHtml = state.skillGroups.map((g) => `
+          <div class="card reveal">
+            <div class="skill-group-head">
+              <h3 style="font-size:1.12rem;">${esc(g.category)}</h3>
+              <div class="edit-only" style="gap:5px;">
+                <button class="mini-btn" data-action="add-skill" data-gid="${esc(g.id)}" aria-label="Tambah keahlian">${ICONS.plus}</button>
+                <button class="mini-btn" data-action="edit-skill-group" data-id="${esc(g.id)}" aria-label="Edit kategori">${ICONS.edit}</button>
+                <button class="mini-btn danger" data-action="delete-skill-group" data-id="${esc(g.id)}" aria-label="Hapus kategori">${ICONS.trash}</button>
+              </div>
+            </div>
+            ${(g.items || []).map((sk) => `
+              <div class="skill-item">
+                <div class="skill-meta">
+                  <span>${esc(sk.name)}</span>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span class="skill-pct">${Number(sk.level) || 0}%</span>
+                    <button class="mini-btn edit-only" style="width:22px;height:22px;" data-action="edit-skill" data-gid="${esc(g.id)}" data-id="${esc(sk.id)}" aria-label="Edit">${ICONS.edit}</button>
+                    <button class="mini-btn danger edit-only" style="width:22px;height:22px;" data-action="delete-skill" data-gid="${esc(g.id)}" data-id="${esc(sk.id)}" aria-label="Hapus">${ICONS.trash}</button>
+                  </div>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="width:${Math.max(5, Math.min(100, Number(sk.level) || 0))}%"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+
+        return `
+          <section id="${esc(navItem.id)}">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>Keahlian Teknis</h2>
+                  <p class="section-sub">Kombinasi kemampuan pengembangan web, administrasi jaringan, serta perangkat produktivitas modern.</p>
+                </div>
+                <button class="btn btn-sm btn-primary edit-only" data-action="add-skill-group">${ICONS.plus} Tambah Kategori</button>
+              </div>
+              <div class="skills-grid">${groupsHtml}</div>
+            </div>
+          </section>`;
+      }
+
+      function renderExperienceSection(navItem) {
+        const itemsHtml = state.experiences.map((ex) => `
+          <div class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-period">${esc(ex.period)}</span>
+                  <h3 style="font-size:1.15rem;margin-top:4px;">${esc(ex.title)}</h3>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="chip">${esc(ex.type)}</span>
+                  <button class="mini-btn edit-only" data-action="edit-exp" data-id="${esc(ex.id)}" aria-label="Edit">${ICONS.edit}</button>
+                  <button class="mini-btn danger edit-only" data-action="delete-exp" data-id="${esc(ex.id)}" aria-label="Hapus">${ICONS.trash}</button>
+                </div>
+              </div>
+              <div class="tl-org">${esc(ex.org)}</div>
+              <p class="tl-desc">${esc(ex.description)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <section id="${esc(navItem.id)}">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>Pengalaman, Publikasi &amp; Kegiatan</h2>
+                </div>
+                <button class="btn btn-sm btn-primary edit-only" data-action="add-exp">${ICONS.plus} Tambah Entri</button>
+              </div>
+              <div class="timeline">${itemsHtml}</div>
+            </div>
+          </section>`;
+      }
+
+      function renderContactSection(navItem) {
+        const p = state.profile;
+        const emailSafe = p.email ? p.email.trim() : '';
+        const ghSafe = safeUrl(p.github);
+        const liSafe = safeUrl(p.linkedin);
+        const buttons = [];
+
+        if (emailSafe) {
+          buttons.push(`<a class="btn btn-primary" href="mailto:${esc(emailSafe)}">${ICONS.mail} Kirim Email</a>`);
+          buttons.push(`<button class="btn" data-action="copy-email">${ICONS.copy} Salin Email</button>`);
+        }
+        if (ghSafe) {
+          buttons.push(`<a class="btn" href="${esc(ghSafe)}" target="_blank" rel="noopener noreferrer">GitHub ${ICONS.ext}</a>`);
+        }
+        if (liSafe) {
+          buttons.push(`<a class="btn" href="${esc(liSafe)}" target="_blank" rel="noopener noreferrer">LinkedIn ${ICONS.ext}</a>`);
+        }
+        if (!buttons.length) {
+          buttons.push(`<button class="btn btn-primary" data-action="open-drawer" data-tab="profile">${ICONS.edit} Tambahkan Email / GitHub / LinkedIn</button>`);
+        }
+
+        return `
+          <section id="${esc(navItem.id)}">
+            <div class="container">
+              <div class="card contact-card reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>Mari Berkolaborasi</h2>
+                  <p class="section-sub" style="margin-top:10px;">Terbuka untuk peluang kerja, magang, proyek pengembangan web, maupun diskusi teknis seputar jaringan dan AI.</p>
+                </div>
+                <div class="contact-links">${buttons.join('')}</div>
+              </div>
+            </div>
+          </section>`;
+      }
+
+      function renderCustomSection(navItem) {
+        const sec = (state.customSections || []).find((s) => s.id === navItem.id);
+        if (!sec) return '';
+        let bodyHtml = '';
+
+        if (sec.layout === 'text') {
+          bodyHtml = `<div class="card reveal"><p class="about-text">${esc(sec.content || 'Tambahkan teks untuk bagian ini melalui Mode Edit.')}</p></div>`;
+        } else if (sec.layout === 'timeline') {
+          bodyHtml = `<div class="timeline">` + (sec.items || []).map((it) => `
+            <div class="timeline-item reveal">
+              <span class="timeline-dot"></span>
+              <div class="card">
+                <div class="tl-head">
+                  <div>
+                    ${it.meta ? `<span class="tl-period">${esc(it.meta)}</span>` : ''}
+                    <h3 style="font-size:1.12rem;margin-top:4px;">${esc(it.title)}</h3>
+                  </div>
+                  <div class="edit-only" style="gap:5px;">
+                    <button class="mini-btn" data-action="edit-custom-item" data-sid="${esc(sec.id)}" data-id="${esc(it.id)}">${ICONS.edit}</button>
+                    <button class="mini-btn danger" data-action="delete-custom-item" data-sid="${esc(sec.id)}" data-id="${esc(it.id)}">${ICONS.trash}</button>
+                  </div>
+                </div>
+                <p class="tl-desc">${esc(it.description)}</p>
+                ${safeUrl(it.url) ? `<a class="btn btn-sm" style="margin-top:12px;" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Lihat Tautan ${ICONS.ext}</a>` : ''}
+              </div>
+            </div>
+          `).join('') + `</div>`;
+        } else {
+          bodyHtml = `<div class="projects-grid">` + ((sec.items && sec.items.length) ? sec.items.map((it) => `
+            <article class="card project-card reveal">
+              ${it.meta ? `<div style="margin-bottom:10px;"><span class="chip">${esc(it.meta)}</span></div>` : ''}
+              <h3 class="project-title">${esc(it.title)}</h3>
+              <p class="project-summary">${esc(it.description)}</p>
+              <div class="card-actions">
+                ${safeUrl(it.url) ? `<a class="btn btn-sm" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Buka ${ICONS.ext}</a>` : '<span style="font-size:0.78rem;color:var(--muted);">Item kustom</span>'}
+                <div class="edit-only" style="gap:5px;">
+                  <button class="mini-btn" data-action="edit-custom-item" data-sid="${esc(sec.id)}" data-id="${esc(it.id)}">${ICONS.edit}</button>
+                  <button class="mini-btn danger" data-action="delete-custom-item" data-sid="${esc(sec.id)}" data-id="${esc(it.id)}">${ICONS.trash}</button>
+                </div>
+              </div>
+            </article>
+          `).join('') : `<div class="empty-box">Bagian ini masih kosong. Aktifkan Mode Edit untuk menambahkan item.</div>`) + `</div>`;
+        }
+
+        return `
+          <section id="${esc(sec.id)}">
+            <div class="container">
+              <div class="section-head reveal">
+                <div>
+                  <div class="eyebrow">// ${esc(navItem.label)}</div>
+                  <h2>${esc(sec.title)}</h2>
+                  ${sec.subtitle ? `<p class="section-sub">${esc(sec.subtitle)}</p>` : ''}
+                </div>
+                <div class="edit-only" style="gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" data-action="edit-custom-section" data-id="${esc(sec.id)}">${ICONS.edit} Edit Bagian</button>
+                  ${sec.layout !== 'text' ? `<button class="btn btn-sm btn-primary" data-action="add-custom-item" data-sid="${esc(sec.id)}">${ICONS.plus} Tambah Item</button>` : ''}
+                </div>
+              </div>
+              ${bodyHtml}
+            </div>
+          </section>`;
+      }
+
+      function renderAll() {
+        renderChrome();
+        const root = document.getElementById('appRoot');
+        const sectionsHtml = state.navItems
+          .filter((n) => n.visible !== false)
+          .map((n) => {
+            switch (n.type) {
+              case 'builtin-hero': return renderHeroSection(n);
+              case 'builtin-about': return renderAboutSection(n);
+              case 'builtin-projects': return renderProjectsSection(n);
+              case 'builtin-skills': return renderSkillsSection(n);
+              case 'builtin-experience': return renderExperienceSection(n);
+              case 'builtin-contact': return renderContactSection(n);
+              case 'custom': return renderCustomSection(n);
+              default: return '';
+            }
+          }).join('');
+        root.innerHTML = sectionsHtml;
+        observeReveals();
+      }
+
+      function observeReveals() {
+        const nodes = document.querySelectorAll('.reveal');
+        if (editMode || !('IntersectionObserver' in window)) {
+          nodes.forEach((n) => n.classList.add('is-visible'));
+          return;
+        }
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        nodes.forEach((n) => {
+          const rect = n.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 1.1) {
+            n.classList.add('is-visible');
+          } else {
+            obs.observe(n);
+          }
+        });
+      }
+
+      /* Drawer Rendering */
+      function openDrawer(tab) {
+        if (tab) activeDrawerTab = tab;
+        document.getElementById('drawerBackdrop').classList.add('open');
+        document.getElementById('editorDrawer').classList.add('open');
+        renderDrawer();
+      }
+
+      function closeDrawer() {
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        document.getElementById('editorDrawer').classList.remove('open');
+      }
+
+      function renderDrawer() {
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === activeDrawerTab);
+        });
+        const body = document.getElementById('drawerBody');
+
+        if (activeDrawerTab === 'menu') {
+          body.innerHTML = `
+            <p class="helper-text" style="margin-bottom:14px;">Tambahkan menu baru (misal: Sertifikasi, Prestasi, Blog), ubah label, atur urutan, atau sembunyikan menu yang belum dibutuhkan.</p>
+            <button class="btn btn-primary" style="width:100%;margin-bottom:16px;" data-action="add-nav-prompt">${ICONS.plus} Tambah Menu &amp; Bagian Baru</button>
+            ${state.navItems.map((n, idx) => `
+              <div class="panel-item">
+                <div class="panel-item-info">
+                  <div class="panel-item-title">${esc(n.label)}</div>
+                  <div class="panel-item-meta">${n.type === 'custom' ? 'Kustom' : 'Bawaan'} · ${n.visible === false ? 'Disembunyikan' : 'Tampil'}</div>
+                </div>
+                <div class="panel-item-btns">
+                  <button class="mini-btn" data-action="move-nav-up" data-id="${esc(n.id)}" ${idx === 0 ? 'disabled' : ''} title="Naik">${ICONS.up}</button>
+                  <button class="mini-btn" data-action="move-nav-down" data-id="${esc(n.id)}" ${idx === state.navItems.length - 1 ? 'disabled' : ''} title="Turun">${ICONS.down}</button>
+                  <button class="mini-btn" data-action="toggle-nav-vis" data-id="${esc(n.id)}" title="Tampil/Sembunyi">${n.visible === false ? ICONS.eyeOff : ICONS.eye}</button>
+                  <button class="mini-btn" data-action="edit-nav" data-id="${esc(n.id)}" title="Ubah nama">${ICONS.edit}</button>
+                  ${n.type === 'custom' ? `<button class="mini-btn danger" data-action="delete-nav" data-id="${esc(n.id)}" title="Hapus">${ICONS.trash}</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (activeDrawerTab === 'profile') {
+          const p = state.profile;
+          body.innerHTML = `
+            <div class="field">
+              <label>Foto Profil (opsional)</label>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+                  ${ICONS.upload} Upload Foto
+                  <input type="file" id="avatarUpload" accept="image/*" hidden />
+                </label>
+                ${p.avatarDataUrl ? `<button class="btn btn-sm btn-danger" data-action="remove-avatar">${ICONS.trash} Hapus</button>` : ''}
+              </div>
+              <p class="helper-text">Otomatis dioptimalkan agar ringan saat disimpan di HTML.</p>
+            </div>
+            <div class="field"><label>Nama Lengkap</label><input type="text" id="pfName" value="${esc(p.name)}" /></div>
+            <div class="field"><label>Inisial Logo</label><input type="text" id="pfInit" maxlength="3" value="${esc(p.initials)}" /></div>
+            <div class="field"><label>Peran / Subjudul</label><input type="text" id="pfRole" value="${esc(p.role)}" /></div>
+            <div class="field"><label>Badge Status</label><input type="text" id="pfBadge" value="${esc(p.badge)}" /></div>
+            <div class="field"><label>Tagline Hero</label><textarea id="pfTag">${esc(p.tagline)}</textarea></div>
+            <div class="field"><label>Bio Lengkap</label><textarea id="pfBio" style="min-height:115px;">${esc(p.bio)}</textarea></div>
+            <div class="field"><label>Lokasi</label><input type="text" id="pfLoc" value="${esc(p.location)}" /></div>
+            <div class="field"><label>Email Kontak</label><input type="email" id="pfEmail" value="${esc(p.email)}" placeholder="nama@email.com" /></div>
+            <div class="field"><label>URL GitHub</label><input type="url" id="pfGh" value="${esc(p.github)}" placeholder="https://github.com/username" /></div>
+            <div class="field"><label>URL LinkedIn</label><input type="url" id="pfLi" value="${esc(p.linkedin)}" placeholder="https://linkedin.com/in/username" /></div>
+            <button class="btn btn-primary" style="width:100%;" data-action="save-profile">Simpan Profil</button>
+          `;
+          const uploadEl = document.getElementById('avatarUpload');
+          if (uploadEl) {
+            uploadEl.addEventListener('change', handleAvatarUpload);
+          }
+        } else if (activeDrawerTab === 'content') {
+          body.innerHTML = `
+            <div style="display:grid;gap:10px;margin-bottom:18px;">
+              <button class="btn btn-primary" data-action="add-project">${ICONS.plus} Tambah Proyek Baru</button>
+              <button class="btn" data-action="add-skill-group">${ICONS.plus} Tambah Kategori Keahlian</button>
+              <button class="btn" data-action="add-exp">${ICONS.plus} Tambah Pengalaman / Kegiatan</button>
+              <button class="btn" data-action="add-nav-prompt">${ICONS.plus} Tambah Menu / Bagian Kustom</button>
+            </div>
+            <hr class="divider" />
+            <div style="font-size:0.84rem;font-weight:600;margin-bottom:10px;">Statistik Hero</div>
+            ${state.stats.map((st) => `
+              <div class="panel-item">
+                <div class="panel-item-info">
+                  <div class="panel-item-title">${esc(st.value)} — ${esc(st.label)}</div>
+                </div>
+                <div class="panel-item-btns">
+                  <button class="mini-btn" data-action="edit-stat" data-id="${esc(st.id)}">${ICONS.edit}</button>
+                </div>
+              </div>
+            `).join('')}
+          `;
+        } else if (activeDrawerTab === 'export') {
+          body.innerHTML = `
+            <p class="helper-text" style="margin-bottom:16px;">Setelah selesai mengedit, salin atau unduh file <strong>index.html</strong> terbaru agar semua menu dan kontenmu tertanam permanen di dalam kode.</p>
+            <div style="display:grid;gap:10px;">
+              <button class="btn btn-primary" data-action="export-html-copy">${ICONS.copy} Salin Kode HTML Terbaru</button>
+              <button class="btn" data-action="export-html-download">${ICONS.download} Unduh index.html</button>
+              <hr class="divider" />
+              <button class="btn" data-action="export-json">${ICONS.download} Backup Data (JSON)</button>
+              <button class="btn" data-action="trigger-import-json">${ICONS.upload} Impor Backup (JSON)</button>
+              <button class="btn btn-danger" data-action="reset-default">${ICONS.refresh} Reset ke Bawaan Awal</button>
+            </div>
+          `;
+        }
+      }
+
+      function handleAvatarUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const max = 420;
+            let w = img.width;
+            let h = img.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            state.profile.avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            commitState('Foto profil berhasil diperbarui.');
+          };
+          img.onerror = function () { showToast('File gambar tidak valid.'); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* Form Modal */
+      function openFormModal(title, fields, onSave) {
+        document.getElementById('formModalTitle').textContent = title;
+        const form = document.getElementById('editorForm');
+        form.innerHTML = fields.map((f) => {
+          if (f.type === 'checkbox') {
+            return `<div class="field"><label class="field-check"><input type="checkbox" name="${esc(f.name)}" ${f.value ? 'checked' : ''} /><span>${esc(f.label)}</span></label></div>`;
+          }
+          if (f.type === 'textarea') {
+            return `<div class="field"><label>${esc(f.label)}</label><textarea name="${esc(f.name)}" placeholder="${esc(f.placeholder || '')}">${esc(f.value || '')}</textarea>${f.help ? `<p class="helper-text">${esc(f.help)}</p>` : ''}</div>`;
+          }
+          if (f.type === 'select') {
+            return `<div class="field"><label>${esc(f.label)}</label><select name="${esc(f.name)}">${f.options.map((o) => `<option value="${esc(o.value)}" ${String(o.value) === String(f.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></div>`;
+          }
+          return `<div class="field"><label>${esc(f.label)}</label><input type="${esc(f.type || 'text')}" name="${esc(f.name)}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''} ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''} />${f.help ? `<p class="helper-text">${esc(f.help)}</p>` : ''}</div>`;
+        }).join('') + `<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;"><button type="button" class="btn" data-action="close-modal">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div>`;
+        currentFormSubmit = onSave;
+        document.getElementById('formBackdrop').classList.add('open');
+      }
+
+      function closeModals() {
+        document.getElementById('formBackdrop').classList.remove('open');
+        document.getElementById('projectBackdrop').classList.remove('open');
+        currentFormSubmit = null;
+      }
+
+      function openProjectDetail(id) {
+        const p = state.projects.find((x) => x.id === id);
+        if (!p) return;
+        const repo = safeUrl(p.repoUrl);
+        const demo = safeUrl(p.demoUrl);
+        document.getElementById('projectModal').innerHTML = `
+          <div class="modal-head">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                <span class="chip">${esc(p.category)}</span>
+                <span class="project-year">${esc(p.year)}</span>
+              </div>
+              <h3 style="font-size:1.45rem;">${esc(p.title)}</h3>
+            </div>
+            <button class="icon-btn" data-action="close-modal" aria-label="Tutup">${ICONS.close}</button>
+          </div>
+          ${p.impact ? `<div class="project-impact">${esc(p.impact)}</div>` : ''}
+          <p style="color:var(--text-soft);white-space:pre-line;margin:0 0 18px;">${esc(p.details || p.summary)}</p>
+          <div class="stack-row">${(p.stack || []).map((t) => `<span class="stack-tag">${esc(t)}</span>`).join('')}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${demo ? `<a class="btn btn-primary btn-sm" href="${esc(demo)}" target="_blank" rel="noopener noreferrer">Demo / Publikasi ${ICONS.ext}</a>` : ''}
+              ${repo ? `<a class="btn btn-sm" href="${esc(repo)}" target="_blank" rel="noopener noreferrer">Source Code ${ICONS.ext}</a>` : ''}
+            </div>
+            <button class="btn btn-sm" data-action="close-modal">Tutup</button>
+          </div>
+        `;
+        document.getElementById('projectBackdrop').classList.add('open');
+      }
+
+      /* Form Submit Handler */
+      document.getElementById('editorForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!currentFormSubmit) return;
+        const data = {};
+        Array.from(this.elements).forEach((el) => {
+          if (!el.name) return;
+          data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+        });
+        const fn = currentFormSubmit;
+        closeModals();
+        fn(data);
+      });
+
+      /* JSON Import Handler */
+      document.getElementById('jsonImportInput').addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed.profile || !Array.isArray(parsed.navItems)) throw new Error('Struktur JSON tidak cocok');
+            state = parsed;
+            commitState('Backup JSON berhasil dimuat.');
+          } catch (err) {
+            showToast('File JSON tidak valid atau rusak.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      /* Global Click Event Delegation */
+      document.addEventListener('click', function (e) {
+        const backdropClick = e.target.id === 'formBackdrop' || e.target.id === 'projectBackdrop';
+        if (backdropClick) { closeModals(); return; }
+
+        const trigger = e.target.closest('[data-action]');
+        if (!trigger) return;
+        const act = trigger.dataset.action;
+
+        if (act === 'toggle-theme') {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          commitState(state.theme === 'light' ? 'Tema terang aktif.' : 'Tema gelap aktif.');
+        } else if (act === 'toggle-edit') {
+          editMode = !editMode;
+          renderAll();
+          if (!editMode) closeDrawer();
+          else showToast('Mode Edit aktif — klik tombol edit di tiap bagian atau Studio Editor.');
+        } else if (act === 'open-drawer') {
+          if (!editMode && trigger.dataset.tab !== 'export') editMode = true;
+          renderAll();
+          openDrawer(trigger.dataset.tab || 'menu');
+        } else if (act === 'close-drawer') {
+          closeDrawer();
+        } else if (act === 'switch-tab') {
+          activeDrawerTab = trigger.dataset.tab;
+          renderDrawer();
+        } else if (act === 'toggle-mobile-nav') {
+          document.getElementById('mobileNav').classList.toggle('open');
+        } else if (act === 'close-mobile-nav') {
+          document.getElementById('mobileNav').classList.remove('open');
+        } else if (act === 'close-modal') {
+          closeModals();
+        } else if (act === 'filter-projects') {
+          activeProjectCategory = trigger.dataset.category;
+          renderAll();
+        } else if (act === 'open-project-modal') {
+          openProjectDetail(trigger.dataset.id);
+        } else if (act === 'copy-email') {
+          copyText(state.profile.email, 'Alamat email disalin.');
+        } else if (act === 'add-nav-prompt') {
+          openFormModal('Tambah Menu & Bagian Baru', [
+            { name: 'label', label: 'Nama Menu di Navbar', placeholder: 'Contoh: Sertifikasi', required: true },
+            { name: 'title', label: 'Judul Bagian', placeholder: 'Contoh: Sertifikasi & Pelatihan', required: true },
+            { name: 'subtitle', label: 'Subjudul (opsional)', placeholder: 'Deskripsi singkat bagian ini' },
+            { name: 'layout', label: 'Tipe Tampilan', type: 'select', value: 'cards', options: [
+              { value: 'cards', label: 'Kartu Grid' },
+              { value: 'timeline', label: 'Daftar Timeline' },
+              { value: 'text', label: 'Teks / Paragraf Bebas' }
+            ] }
+          ], (v) => {
+            let newId = slugify(v.label);
+            while (state.navItems.some((n) => n.id === newId)) newId += '-2';
+            const contactIdx = state.navItems.findIndex((n) => n.type === 'builtin-contact');
+            const newNav = { id: newId, label: v.label, type: 'custom', visible: true };
+            if (contactIdx > -1) state.navItems.splice(contactIdx, 0, newNav);
+            else state.navItems.push(newNav);
+            state.customSections = state.customSections || [];
+            state.customSections.push({ id: newId, title: v.title, subtitle: v.subtitle, layout: v.layout, content: '', items: [] });
+            commitState('Menu "' + v.label + '" berhasil ditambahkan.');
+            setTimeout(() => {
+              const target = document.getElementById(newId);
+              if (target) target.scrollIntoView({ behavior: 'smooth' });
+            }, 80);
+          });
+        } else if (act === 'move-nav-up' || act === 'move-nav-down') {
+          const id = trigger.dataset.id;
+          const idx = state.navItems.findIndex((n) => n.id === id);
+          const swap = act === 'move-nav-up' ? idx - 1 : idx + 1;
+          if (idx > -1 && swap >= 0 && swap < state.navItems.length) {
+            const tmp = state.navItems[idx];
+            state.navItems[idx] = state.navItems[swap];
+            state.navItems[swap] = tmp;
+            commitState('Urutan menu diperbarui.');
+          }
+        } else if (act === 'toggle-nav-vis') {
+          const item = state.navItems.find((n) => n.id === trigger.dataset.id);
+          if (item) { item.visible = item.visible === false; commitState('Visibilitas menu diperbarui.'); }
+        } else if (act === 'edit-nav') {
+          const item = state.navItems.find((n) => n.id === trigger.dataset.id);
+          if (!item) return;
+          openFormModal('Ubah Nama Menu', [
+            { name: 'label', label: 'Label Menu', value: item.label, required: true }
+          ], (v) => { item.label = v.label; commitState('Nama menu diperbarui.'); });
+        } else if (act === 'delete-nav') {
+          const id = trigger.dataset.id;
+          const item = state.navItems.find((n) => n.id === id);
+          if (item && confirm('Hapus menu "' + item.label + '" beserta isinya?')) {
+            state.navItems = state.navItems.filter((n) => n.id !== id);
+            state.customSections = (state.customSections || []).filter((s) => s.id !== id);
+            commitState('Menu kustom dihapus.');
+          }
+        } else if (act === 'save-profile') {
+          state.profile.name = document.getElementById('pfName').value.trim() || state.profile.name;
+          state.profile.initials = (document.getElementById('pfInit').value.trim() || 'MA').toUpperCase().slice(0, 3);
+          state.profile.role = document.getElementById('pfRole').value.trim();
+          state.profile.badge = document.getElementById('pfBadge').value.trim();
+          state.profile.tagline = document.getElementById('pfTag').value.trim();
+          state.profile.bio = document.getElementById('pfBio').value.trim();
+          state.profile.location = document.getElementById('pfLoc').value.trim();
+          state.profile.email = document.getElementById('pfEmail').value.trim();
+          state.profile.github = document.getElementById('pfGh').value.trim();
+          state.profile.linkedin = document.getElementById('pfLi').value.trim();
+          commitState('Profil berhasil disimpan.');
+        } else if (act === 'remove-avatar') {
+          state.profile.avatarDataUrl = '';
+          commitState('Foto profil dihapus.');
+        } else if (act === 'edit-stat') {
+          const st = state.stats.find((x) => x.id === trigger.dataset.id);
+          if (!st) return;
+          openFormModal('Edit Statistik Hero', [
+            { name: 'value', label: 'Angka / Nilai', value: st.value, required: true },
+            { name: 'label', label: 'Keterangan', value: st.label, required: true }
+          ], (v) => { st.value = v.value; st.label = v.label; commitState('Statistik diperbarui.'); });
+        } else if (act === 'add-project' || act === 'edit-project') {
+          const existing = act === 'edit-project' ? state.projects.find((x) => x.id === trigger.dataset.id) : null;
+          openFormModal(existing ? 'Edit Proyek' : 'Tambah Proyek', [
+            { name: 'title', label: 'Judul Proyek', value: existing ? existing.title : '', required: true },
+            { name: 'category', label: 'Kategori', value: existing ? existing.category : 'Web Development', required: true },
+            { name: 'year', label: 'Tahun', value: existing ? existing.year : String(new Date().getFullYear()), required: true },
+            { name: 'summary', label: 'Ringkasan Singkat', type: 'textarea', value: existing ? existing.summary : '', required: true },
+            { name: 'details', label: 'Penjelasan Lengkap (Modal Detail)', type: 'textarea', value: existing ? existing.details : '' },
+            { name: 'impact', label: 'Highlight / Dampak Singkat', value: existing ? existing.impact : '', placeholder: 'Mis: Caching 5 menit • Dipublikasikan 2025' },
+            { name: 'stack', label: 'Teknologi (pisahkan koma)', value: existing ? (existing.stack || []).join(', ') : '' },
+            { name: 'repoUrl', label: 'URL Repository / GitHub', type: 'url', value: existing ? existing.repoUrl : '' },
+            { name: 'demoUrl', label: 'URL Demo / Publikasi', type: 'url', value: existing ? existing.demoUrl : '' },
+            { name: 'featured', label: 'Tandai sebagai Proyek Unggulan', type: 'checkbox', value: existing ? !!existing.featured : false }
+          ], (v) => {
+            const payload = {
+              id: existing ? existing.id : uid('p'),
+              title: v.title, category: v.category, year: v.year,
+              summary: v.summary, details: v.details, impact: v.impact,
+              stack: v.stack ? v.stack.split(',').map((s) => s.trim()).filter(Boolean) : [],
+              repoUrl: v.repoUrl, demoUrl: v.demoUrl, featured: v.featured
+            };
+            if (existing) Object.assign(existing, payload);
+            else state.projects.unshift(payload);
+            commitState(existing ? 'Proyek diperbarui.' : 'Proyek ditambahkan.');
+          });
+        } else if (act === 'delete-project') {
+          if (confirm('Hapus proyek ini?')) {
+            state.projects = state.projects.filter((x) => x.id !== trigger.dataset.id);
+            commitState('Proyek dihapus.');
+          }
+        } else if (act === 'add-skill-group' || act === 'edit-skill-group') {
+          const grp = act === 'edit-skill-group' ? state.skillGroups.find((x) => x.id === trigger.dataset.id) : null;
+          openFormModal(grp ? 'Edit Kategori Keahlian' : 'Tambah Kategori Keahlian', [
+            { name: 'category', label: 'Nama Kategori', value: grp ? grp.category : '', required: true }
+          ], (v) => {
+            if (grp) grp.category = v.category;
+            else state.skillGroups.push({ id: uid('sg'), category: v.category, items: [] });
+            commitState(grp ? 'Kategori diperbarui.' : 'Kategori ditambahkan.');
+          });
+        } else if (act === 'delete-skill-group') {
+          if (confirm('Hapus kategori keahlian ini?')) {
+            state.skillGroups = state.skillGroups.filter((x) => x.id !== trigger.dataset.id);
+            commitState('Kategori dihapus.');
+          }
+        } else if (act === 'add-skill' || act === 'edit-skill') {
+          const grp = state.skillGroups.find((x) => x.id === trigger.dataset.gid);
+          if (!grp) return;
+          const sk = act === 'edit-skill' ? grp.items.find((x) => x.id === trigger.dataset.id) : null;
+          openFormModal(sk ? 'Edit Keahlian' : 'Tambah Keahlian', [
+            { name: 'name', label: 'Nama Keahlian', value: sk ? sk.name : '', required: true },
+            { name: 'level', label: 'Tingkat Penguasaan (5–100)', type: 'number', min: 5, max: 100, value: sk ? sk.level : 80, required: true }
+          ], (v) => {
+            const lvl = Math.max(5, Math.min(100, Number(v.level) || 80));
+            if (sk) { sk.name = v.name; sk.level = lvl; }
+            else grp.items.push({ id: uid('sk'), name: v.name, level: lvl });
+            commitState(sk ? 'Keahlian diperbarui.' : 'Keahlian ditambahkan.');
+          });
+        } else if (act === 'delete-skill') {
+          const grp = state.skillGroups.find((x) => x.id === trigger.dataset.gid);
+          if (grp) { grp.items = grp.items.filter((x) => x.id !== trigger.dataset.id); commitState('Keahlian dihapus.'); }
+        } else if (act === 'add-exp' || act === 'edit-exp') {
+          const ex = act === 'edit-exp' ? state.experiences.find((x) => x.id === trigger.dataset.id) : null;
+          openFormModal(ex ? 'Edit Pengalaman / Kegiatan' : 'Tambah Pengalaman / Kegiatan', [
+            { name: 'period', label: 'Periode', value: ex ? ex.period : '', placeholder: 'Contoh: Januari 2026', required: true },
+            { name: 'type', label: 'Jenis', value: ex ? ex.type : 'Pengalaman', placeholder: 'Magang / Publikasi / Sertifikat' },
+            { name: 'title', label: 'Judul / Posisi', value: ex ? ex.title : '', required: true },
+            { name: 'org', label: 'Instansi / Penyelenggara', value: ex ? ex.org : '', required: true },
+            { name: 'description', label: 'Deskripsi', type: 'textarea', value: ex ? ex.description : '', required: true }
+          ], (v) => {
+            if (ex) Object.assign(ex, v);
+            else state.experiences.unshift(Object.assign({ id: uid('ex') }, v));
+            commitState(ex ? 'Entri diperbarui.' : 'Entri ditambahkan.');
+          });
+        } else if (act === 'delete-exp') {
+          if (confirm('Hapus entri ini?')) {
+            state.experiences = state.experiences.filter((x) => x.id !== trigger.dataset.id);
+            commitState('Entri dihapus.');
+          }
+        } else if (act === 'edit-custom-section') {
+          const sec = (state.customSections || []).find((s) => s.id === trigger.dataset.id);
+          if (!sec) return;
+          const fields = [
+            { name: 'title', label: 'Judul Bagian', value: sec.title, required: true },
+            { name: 'subtitle', label: 'Subjudul', value: sec.subtitle },
+            { name: 'layout', label: 'Tipe Tampilan', type: 'select', value: sec.layout, options: [
+              { value: 'cards', label: 'Kartu Grid' },
+              { value: 'timeline', label: 'Daftar Timeline' },
+              { value: 'text', label: 'Teks / Paragraf Bebas' }
+            ] }
+          ];
+          if (sec.layout === 'text') {
+            fields.push({ name: 'content', label: 'Isi Teks', type: 'textarea', value: sec.content });
+          }
+          openFormModal('Edit Bagian Kustom', fields, (v) => {
+            sec.title = v.title;
+            sec.subtitle = v.subtitle;
+            sec.layout = v.layout;
+            if (v.content !== undefined) sec.content = v.content;
+            commitState('Bagian diperbarui.');
+          });
+        } else if (act === 'add-custom-item' || act === 'edit-custom-item') {
+          const sec = (state.customSections || []).find((s) => s.id === trigger.dataset.sid);
+          if (!sec) return;
+          sec.items = sec.items || [];
+          const it = act === 'edit-custom-item' ? sec.items.find((x) => x.id === trigger.dataset.id) : null;
+          openFormModal(it ? 'Edit Item' : 'Tambah Item', [
+            { name: 'title', label: 'Judul Item', value: it ? it.title : '', required: true },
+            { name: 'meta', label: 'Label / Tahun (opsional)', value: it ? it.meta : '' },
+            { name: 'description', label: 'Deskripsi', type: 'textarea', value: it ? it.description : '', required: true },
+            { name: 'url', label: 'Tautan (opsional)', type: 'url', value: it ? it.url : '' }
+          ], (v) => {
+            if (it) Object.assign(it, v);
+            else sec.items.push(Object.assign({ id: uid('ci') }, v));
+            commitState(it ? 'Item diperbarui.' : 'Item ditambahkan.');
+          });
+        } else if (act === 'delete-custom-item') {
+          const sec = (state.customSections || []).find((s) => s.id === trigger.dataset.sid);
+          if (sec && confirm('Hapus item ini?')) {
+            sec.items = sec.items.filter((x) => x.id !== trigger.dataset.id);
+            commitState('Item dihapus.');
+          }
+        } else if (act === 'export-html-copy') {
+          copyText(buildExportedHtml(), 'Kode HTML terbaru disalin! Tempel ke index.html.');
+        } else if (act === 'export-html-download') {
+          const blob = new Blob([buildExportedHtml()], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('File index.html berhasil diunduh.');
+        } else if (act === 'export-json') {
+          const blob = new Blob([safeJsonStringify(state)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'backup-portofolio-arifin.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON berhasil diunduh.');
+        } else if (act === 'trigger-import-json') {
+          document.getElementById('jsonImportInput').click();
+        } else if (act === 'reset-default') {
+          if (confirm('Kembalikan seluruh data ke pengaturan awal?')) {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+            state = readSeed();
+            renderAll();
+            renderDrawer();
+            showToast('Portofolio dikembalikan ke data awal.');
+          }
+        }
+      });
+
+      /* Spotlight hover effect */
+      document.addEventListener('pointermove', function (e) {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+
+      /* Scroll progress & active nav */
+      window.addEventListener('scroll', function () {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+        document.getElementById('scrollProgress').style.width = pct + '%';
+
+        const sections = Array.from(document.querySelectorAll('main section'));
+        let activeId = sections.length ? sections[0].id : '';
+        sections.forEach((sec) => {
+          if (window.scrollY >= sec.offsetTop - 160) activeId = sec.id;
+        });
+        document.querySelectorAll('#desktopNav .nav-link').forEach((link) => {
+          link.classList.toggle('active', link.dataset.navId === activeId);
+        });
+      }, { passive: true });
+
+      /* Escape closes topmost overlay */
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('formBackdrop').classList.contains('open') || document.getElementById('projectBackdrop').classList.contains('open')) {
+          closeModals();
+        } else if (document.getElementById('editorDrawer').classList.contains('open')) {
+          closeDrawer();
+        } else {
+          document.getElementById('mobileNav').classList.remove('open');
+        }
+      });
+
+      /* Init */
+      document.addEventListener('DOMContentLoaded', function () {
+        // Snapshot DOM bersih SEBELUM render pertama agar Ekspor HTML bebas elemen runtime
+        CLEAN_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        state = loadState();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
